@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0b0d2b;
+    color: white;
+  }
+
+  header {
+    background-color: #0b0d2b;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 4px solid #ff7a00;
+  }
+
+  header img {
+    width: 120px;
+  }
+
+  header h1 {
+    margin: 10px 0 0;
+    font-size: 36px;
+  }
+
+  header h1 span {
+    color: #ff7a00;
+  }
+
+  nav {
+    background-color: #ff7a00;
+    padding: 10px;
+    text-align: center;
+  }
+
+  nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(to right, #0b0d2b, #1a1d4d);
+  }
+
+  .hero h2 {
+    font-size: 40px;
+    margin-bottom: 10px;
+  }
+
+  .hero p {
+    font-size: 18px;
+    color: #ddd;
+  }
+
+  .btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: #ff7a00;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+  }
+
+  .services {
+    padding: 50px 20px;
+    text-align: center;
+  }
+
+  .services h2 {
+    margin-bottom: 30px;
+    color: #ffc300;
+  }
+
+  .service-box {
+    display: inline-block;
+    width: 280px;
+    margin: 15px;
+    padding: 20px;
+    background-color: #1a1d4d;
+    border-radius: 10px;
+    vertical-align: top;
+  }
+
+  /* SLIDER */
+ .slider {
+  position: relative;
+  overflow: hidden;
+  height: 250px; /* increased height */
+  margin-top: 10px;
+}
+
+  .slides {
+    display: flex;
+    transition: transform 0.5s ease;
+  }
+
+  .slides img {
+    width: 100%;
+    border-radius: 10px;
+
+    /* HOVER EFFECT */
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .slides img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 15px #ff7a00;
+  }
+
+  /* BUTTONS */
+  .prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ff7a00;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+
+  .prev { left: 5px; }
+  .next { right: 5px; }
+
+  footer {
+    background-color: #0b0d2b;
+    text-align: center;
+    padding: 20px;
+    border-top: 2px solid #ff7a00;
+    margin-top: 40px;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="nnsslogo.png" alt="Site Supply Logo">
+  <h1><span>SITE</span> SUPPLY</h1>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#">Services</a>
+  <a href="#">Products</a>
+  <a href="#">Contact</a>
+</nav>
+
+<section class="hero">
+  <h2>Reliable Construction Supplies</h2>
+  <p>Your trusted partner for equipment, materials, and site solutions.</p>
+  <a href="#" class="btn">Get Started</a>
+</section>
+
+<section class="services">
+  <h2>Our Services</h2>
+
+  <!-- Equipment Supply -->
+  <div class="service-box">
+    <h3>Equipment Supply</h3>
+    <p>High-quality construction tools and heavy equipment.</p>
+
+    <div class="slider">
+      <div class="slides" id="slider1">
+        <img src="equipment1.png">
+        <img src="equipment2.png">
+        <img src="equipment3.png">
+      </div>
+      <button class="prev" onclick="moveSlide('slider1', -1)">‹</button>
+      <button class="next" onclick="moveSlide('slider1', 1)">›</button>
+    </div>
+  </div>
+
+  <!-- Site Materials -->
+  <div class="service-box">
+    <h3>Site Materials</h3>
+    <p>Concrete, steel, and essential building materials.</p>
+
+    <div class="slider">
+      <div class="slides" id="slider2">
+        <img src="materials1.jpg">
+        <img src="materials2.png">
+        <img src="materials3.png">
+      </div>
+      <button class="prev" onclick="moveSlide('slider2', -1)">‹</button>
+      <button class="next" onclick="moveSlide('slider2', 1)">›</button>
+    </div>
+  </div>
+
+  <!-- Project Support -->
+  <div class="service-box">
+    <h3>Project Support</h3>
+    <p>Helping your project run smoothly from start to finish.</p>
+
+    <div class="slider">
+      <div class="slides" id="slider3">
+        <img src="support1.jpg">
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <p>© 2026 Site Supply. All rights reserved.</p>
+</footer>
+
+<script>
+  const positions = {};
+
+  function moveSlide(id, direction) {
+    const slider = document.getElementById(id);
+    const total = slider.children.length;
+
+    if (!positions[id]) positions[id] = 0;
+
+    positions[id] += direction;
+
+    if (positions[id] < 0) positions[id] = total - 1;
+    if (positions[id] >= total) positions[id] = 0;
+
+    slider.style.transform = "translateX(-" + (positions[id] * 100) + "%)";
+  }
+
+  // AUTO SLIDE (only for 3-image sliders)
+  setInterval(() => moveSlide('slider1', 1), 3000);
+  setInterval(() => moveSlide('slider2', 1), 3000);
+</script>
+
+</body>
+</html>
